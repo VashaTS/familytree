@@ -1,0 +1,10 @@
+**/bin
+**/obj
+**/node_modules
+**/storage
+server/FamilyTree.Api/wwwroot
+legacy
+sample
+backup
+.git
+*.sql
