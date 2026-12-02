@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FamilyTree.Api/FamilyTree.Api.csproj" />
+  <Project Path="FamilyTree.Tests/FamilyTree.Tests.csproj" />
+</Solution>

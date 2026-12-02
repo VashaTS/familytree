@@ -1,4 +1,32 @@
-gfx/
-scp10572
-db_connection.php
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Runtime data: database and photos. Never commit these: they hold family data.
+# (Not "data/": on Windows that would also match the Data/ source folder.)
+server/FamilyTree.Api/storage/
+/storage/
+*.db
+*.db-shm
+*.db-wal
+
+# Built frontend (produced by `npm run build`)
+server/FamilyTree.Api/wwwroot/
+
+# Node
+node_modules/
+web/dist/
+
+# Backups from the old site
+backup/
 *.sql
+!sample/legacy-sample.sql
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Local Claude Code / editor config (machine-specific paths)
+.claude/
