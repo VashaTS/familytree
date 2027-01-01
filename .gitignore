@@ -23,6 +23,13 @@ web/dist/
 backup/
 *.sql
 !sample/legacy-sample.sql
+!cloudflare/schema.sql
+!cloudflare/test/sample.sql
+
+# Cloudflare: built site, local state, and local settings (.dev.vars holds the owner email)
+cloudflare/public/
+.wrangler/
+.dev.vars
 
 # OS
 Thumbs.db
@@ -30,3 +37,12 @@ Thumbs.db
 
 # Local Claude Code / editor config (machine-specific paths)
 .claude/
+
+# Android app
+android/.gradle/
+android/.kotlin/
+android/.idea/
+android/local.properties
+android/**/build/
+*.apk
+*.aab

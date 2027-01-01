@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { photoUrl, useApi, type AncestorNode, type DescendantNode } from '../api'
+import { printPage } from '../androidApp'
 import { ErrorBox, Loading, PersonLink, fullName, years } from '../components/common'
 import { useI18n } from '../i18n'
 
@@ -44,7 +45,7 @@ export function AncestorsPage() {
       <div className="tree-toolbar no-print">
         <h1>{t('tree.ancestorsOf', { name: fullName(data.person) })}</h1>
         <GenerationSelect value={generations} max={7} onChange={(n) => setParams({ g: String(n) })} />
-        <button type="button" className="secondary" onClick={() => window.print()}>{t('tree.print')}</button>
+        <button type="button" className="secondary" onClick={() => printPage()}>{t('tree.print')}</button>
       </div>
       <h1 className="print-only">{fullName(data.person)}</h1>
       <div
@@ -100,7 +101,7 @@ export function DescendantsPage() {
         <GenerationSelect value={generations} max={10} onChange={(n) => setParams({ g: String(n) })} />
         <button type="button" className="secondary" onClick={() => setOpenAll({ open: true, key: openAll.key + 1 })}>{t('tree.expandAll')}</button>
         <button type="button" className="secondary" onClick={() => setOpenAll({ open: false, key: openAll.key + 1 })}>{t('tree.collapseAll')}</button>
-        <button type="button" className="secondary" onClick={() => window.print()}>{t('tree.print')}</button>
+        <button type="button" className="secondary" onClick={() => printPage()}>{t('tree.print')}</button>
       </div>
       <ul className="descendants" role="tree" key={openAll.key}>
         <Branch node={data} defaultOpen={true} openAll={openAll.open} />

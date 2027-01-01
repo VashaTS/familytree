@@ -4,13 +4,15 @@ import { api, type Me } from './api'
 interface Auth {
   me: Me | null
   can: (permission: string) => boolean
+  /** Signs in with an ID token from Google's button or the Android app. */
+  googleLogin: (idToken: string) => Promise<void>
   devLogin: (email: string, name: string) => Promise<void>
   logout: () => Promise<void>
   refresh: () => Promise<void>
 }
 
 const signedOut: Me = {
-  authenticated: false, approved: false, name: null, email: null, permissions: [], googleEnabled: false, devSignIn: false,
+  authenticated: false, approved: false, name: null, email: null, permissions: [], devSignIn: false,
 }
 
 const AuthContext = createContext<Auth | null>(null)
@@ -35,17 +37,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void refresh()
   }, [refresh])
 
+  const googleLogin = async (idToken: string) => {
+    await api('/api/auth/google', { method: 'POST', body: { idToken } })
+    await refresh()
+  }
   const devLogin = async (email: string, name: string) => {
     await api('/api/auth/dev-login', { method: 'POST', body: { email, name } })
     await refresh()
   }
   const logout = async () => {
     await api('/api/auth/logout', { method: 'POST' })
-    setMe((m) => ({ ...signedOut, googleEnabled: m?.googleEnabled ?? false, devSignIn: m?.devSignIn ?? false }))
+    setMe((m) => ({ ...signedOut, googleClientId: m?.googleClientId, googleEnabled: m?.googleEnabled, devSignIn: m?.devSignIn ?? false }))
   }
   const can = (p: string) => !!me?.permissions.includes(p)
 
-  return <AuthContext.Provider value={{ me, can, devLogin, logout, refresh }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={{ me, can, googleLogin, devLogin, logout, refresh }}>{children}</AuthContext.Provider>
 }
 
 export function useAuth() {

@@ -122,7 +122,10 @@ export interface Me {
   name: string | null
   email: string | null
   permissions: string[]
-  googleEnabled: boolean
+  /** Cloudflare server: Google's button signs in on this page. */
+  googleClientId?: string | null
+  /** .NET server: signing in goes through a redirect to Google. */
+  googleEnabled?: boolean
   /** Development-only sign-in without Google is available. */
   devSignIn: boolean
 }

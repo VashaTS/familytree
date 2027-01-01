@@ -3,14 +3,25 @@ import { Navigate, useSearchParams } from 'react-router'
 import { ApiError } from '../api'
 import { googleSignInUrl, useAuth } from '../auth'
 import { ErrorBox, Loading } from '../components/common'
+import { GoogleButton } from '../components/GoogleButton'
 import { useI18n } from '../i18n'
 
 export function LoginPage() {
   const { t } = useI18n()
-  const { me, devLogin } = useAuth()
+  const { me, googleLogin, devLogin } = useAuth()
   const [params] = useSearchParams()
   const returnUrl = params.get('returnUrl') ?? '/'
-  const problem = params.get('error')
+  const [problem, setProblem] = useState(params.get('error'))
+
+  const onToken = async (idToken: string) => {
+    setProblem(null)
+    try {
+      await googleLogin(idToken)
+    } catch (err) {
+      const { status, message } = err as ApiError
+      setProblem(status === 429 ? 'tooMany' : message === 'unverified' ? message : 'google')
+    }
+  }
 
   if (!me) return <Loading />
   if (me.authenticated) return <Navigate to={returnUrl.startsWith('/') ? returnUrl : '/'} replace />
@@ -21,10 +32,12 @@ export function LoginPage() {
       <p>{t('login.intro')}</p>
       {problem && (
         <p className="alert" role="alert">
-          {problem === 'unverified' ? t('login.errorUnverified') : t('login.errorGoogle')}
+          {t(problem === 'unverified' ? 'login.errorUnverified' : problem === 'tooMany' ? 'login.tooMany' : 'login.errorGoogle')}
         </p>
       )}
-      {me.googleEnabled ? (
+      {me.googleClientId ? (
+        <GoogleButton clientId={me.googleClientId} onToken={onToken} onError={() => setProblem('google')} />
+      ) : me.googleEnabled ? (
         <div>
           <a className="button google-button" href={googleSignInUrl(returnUrl)}>
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48">

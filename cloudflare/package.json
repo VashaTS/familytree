@@ -1,0 +1,24 @@
+{
+  "name": "famula-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm --prefix ../web run build -- --outDir ../cloudflare/public",
+    "dev": "wrangler pages dev public --port 8790",
+    "db:local": "wrangler d1 execute famula --local --file=schema.sql",
+    "check": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "deploy": "npm run check && npm run build && wrangler pages deploy public --project-name famula --branch main"
+  },
+  "dependencies": {
+    "hono": "^5.0.7",
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.0",
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.18",
+    "typescript": "~7.0.2",
+    "wrangler": "4.172.1"
+  }
+}

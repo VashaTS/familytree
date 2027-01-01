@@ -5,6 +5,7 @@ import { useAuth } from '../auth'
 import { ErrorBox, Loading, PersonLink, fullName } from '../components/common'
 import { PersonPicker } from '../components/PersonPicker'
 import { useI18n, type MessageKey } from '../i18n'
+import { resizePhoto, UnreadablePhoto } from '../resizePhoto'
 
 const categories: { key: PhotoCategory | null; label: MessageKey }[] = [
   { key: null, label: 'photos.all' },
@@ -70,7 +71,6 @@ function UploadForm({ kind, personId, onCancel, onDone }: {
     e.preventDefault()
     if (!file) return
     const form = new FormData()
-    form.set('file', file)
     form.set('kind', kind)
     if (personId) form.set('personId', String(personId))
     if (year) form.set('year', year)
@@ -79,11 +79,12 @@ function UploadForm({ kind, personId, onCancel, onDone }: {
     setBusy(true)
     setError(undefined)
     try {
+      for (const [name, blob] of Object.entries(await resizePhoto(file))) if (blob) form.set(name, blob, 'photo.jpg')
       const created = await api<{ id: number }>('/api/photos', { method: 'POST', body: form })
       if (onDone) onDone()
       else navigate(`/photos/${created.id}`)
     } catch (err) {
-      setError(err as ApiError)
+      setError(err instanceof UnreadablePhoto ? new ApiError(0, t('photos.unreadable')) : (err as ApiError))
     } finally {
       setBusy(false)
     }

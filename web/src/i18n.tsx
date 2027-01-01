@@ -47,6 +47,7 @@ const pl = {
   'home.quickSearch': 'Znajdź osobę',
   'home.loginPrompt': 'Drzewo rodziny jest dostępne po zalogowaniu.',
 
+  'photos.unreadable': 'Nie udało się otworzyć tego pliku jako zdjęcia. Wybierz plik JPG, PNG lub WebP.',
   'login.title': 'Logowanie',
   'login.intro': 'Zaloguj się kontem Google. Za pierwszym razem administrator musi jeszcze zatwierdzić Twoje konto.',
   'login.google': 'Zaloguj przez Google',
@@ -305,6 +306,7 @@ const en: Record<MessageKey, string> = {
   'home.quickSearch': 'Find a person',
   'home.loginPrompt': 'The family tree is available after signing in.',
 
+  'photos.unreadable': 'This file could not be opened as a photo. Choose a JPG, PNG or WebP file.',
   'login.title': 'Sign in',
   'login.intro': 'Sign in with your Google account. The first time, an administrator still has to approve your account.',
   'login.google': 'Sign in with Google',

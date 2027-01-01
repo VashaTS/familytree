@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local use.
+DEV_SIGN_IN=true
+ADMIN_EMAILS=you@gmail.com
+GOOGLE_CLIENT_ID=
