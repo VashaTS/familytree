@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Famuła</string>
+    <string name="offline">Nie można połączyć się ze stroną. Sprawdź internet i spróbuj ponownie.</string>
+    <string name="retry">Spróbuj ponownie</string>
+</resources>

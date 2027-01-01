@@ -8,8 +8,10 @@ This is a rewrite of the 2012–2017 PHP site, which is kept in [`legacy/`](lega
 
 | Part | Stack |
 |---|---|
-| [`server/FamilyTree.Api`](server/FamilyTree.Api) | ASP.NET Core 10 minimal API, EF Core, SQLite, ImageSharp |
-| [`web`](web) | React 19, TypeScript, Vite, React Router |
+| [`web`](web) | The site: React 19, TypeScript, Vite, React Router |
+| [`cloudflare`](cloudflare) | The live server: TypeScript (Hono) on Cloudflare Pages, D1 database, R2 photo storage |
+| [`android`](android) | Android app: shows the live site, with the phone's own Google sign-in and printing |
+| [`server/FamilyTree.Api`](server/FamilyTree.Api) | ASP.NET Core 10 version of the server with SQLite. Imports the old backup; can also be self-hosted |
 | [`server/FamilyTree.Tests`](server/FamilyTree.Tests) | xUnit: unit tests plus API tests against the sample data |
 | [`sample`](sample) | A **fictional** family in the old site's MySQL format, with placeholder photos |
 
@@ -97,7 +99,53 @@ What the importer does:
 - Does not bring over the old user accounts: the old site had no email addresses to match them to Google
   accounts. The old activity log keeps the names as plain text.
 
-## Deploy
+## Live site on Cloudflare
+
+https://famula.pages.dev runs on Cloudflare's free plan. **Its D1 database is the real one**: changes made on the
+site are not copied back to the local SQLite file.
+
+```powershell
+cd cloudflare
+npm install
+npm test                 # API tests on made-up data
+npm run deploy           # builds ../web and publishes it with the API
+```
+
+Settings are secrets of the Pages project: `npx wrangler pages secret put NAME --project-name famula`, then deploy again.
+
+| Secret | Meaning |
+|---|---|
+| `ADMIN_EMAILS` | Google accounts that always have every permission, separated by commas |
+| `GOOGLE_CLIENT_ID` | The Google OAuth client of type *Web application*. No client secret is needed |
+
+In the Google Cloud console, that web client needs `https://famula.pages.dev` under **Authorized JavaScript origins**.
+
+To run it locally, copy `.dev.vars.example` to `.dev.vars`, then `npm run db:local`, `npm run build` and `npm run dev`.
+
+Back up the database (keep the file outside this repository):
+
+```powershell
+npx wrangler d1 export famula --remote --output C:\familytree-backup\famula.sql
+```
+
+First-time setup: create the database and bucket named in `wrangler.jsonc`, run `schema.sql` on the database, then
+turn the local SQLite data into SQL and photo folders with `node scripts/export-data.mjs <storage> <output>`.
+
+## Android app
+
+The app (`pl.famula.app`) is a small shell around the live site, so site updates reach it without a new version.
+
+```powershell
+cd android
+.\gradlew.bat assembleRelease     # app/build/outputs/apk/release/app-release.apk
+```
+
+It needs JDK 17 or 21 and the Android SDK. Google sign-in also needs an OAuth client of type *Android* in the same
+Google Cloud project, with the package name `pl.famula.app` and the SHA-1 of the key that signed the app. Release builds
+use the debug key of the computer that builds them: back up `~/.android/debug.keystore`, because an app signed with
+another key cannot update an installed one.
+
+## Self-host the .NET version
 
 The [`Dockerfile`](Dockerfile) builds one image that serves both the app and the API on port 8080. Everything
 that must survive restarts (the SQLite database and the photos) lives in `/data`, so mount a volume there and back it up.
@@ -135,4 +183,5 @@ sign-ins and changes to the data.
 
 ```powershell
 dotnet test server/FamilyTree.Tests
+npm --prefix cloudflare test
 ```

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Famuła</string>
+    <string name="offline">Cannot reach the site. Check your internet connection and try again.</string>
+    <string name="retry">Try again</string>
+</resources>

@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "famula",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "./public",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "famula", "database_id": "fbe9583a-93ad-4da0-a33f-775016eca128" }
+  ],
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "famula-photos" }
+  ]
+}
