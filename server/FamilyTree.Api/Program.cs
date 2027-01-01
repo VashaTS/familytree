@@ -105,6 +105,7 @@ app.UseRateLimiter();
 
 app.MapAuthEndpoints(app.Configuration, app.Environment);
 app.MapPeopleEndpoints();
+app.MapMarriageEndpoints();
 app.MapPhotoEndpoints();
 app.MapInsightEndpoints();
 app.MapSiteEndpoints();

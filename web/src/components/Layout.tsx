@@ -11,7 +11,7 @@ export function Layout() {
   const location = useLocation()
   const signedIn = !!me?.authenticated
   const member = !!me?.approved
-  const isAdmin = can('manageSite') || can('manageUsers')
+  const isAdmin = can('manageSite') || can('manageUsers') || can('personEdit')
 
   useEffect(() => {
     document.title = site?.siteName ?? 'Drzewo genealogiczne'

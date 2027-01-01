@@ -32,7 +32,7 @@ CREATE TABLE `ludzie` (
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 INSERT INTO `ludzie` VALUES (1,'JÃ³zef','Nowak',1880,1950,'m',0,0,0,0,0,2,0,0,'1904','','','Kraków','Kowal, miał kuźnię przy rynku.',1,'no',0,'admin'),
 (2,'Marianna','Lis',1885,1960,'k',0,0,0,0,0,0,0,0,'','','','','',1,'no',0,'admin'),
-(3,'StanisÅ‚aw','WiÅ›niewski',1878,1940,'m',0,0,0,0,0,4,0,0,'','','','','',1,'no',0,'admin'),
+(3,'StanisÅ‚aw','WiÅ›niewski',1878,1940,'m',0,0,0,0,0,4,0,0,'0000-00-00','','','','',1,'no',0,'admin'),
 (4,'Zofia','Kowal',1882,1965,'k',0,0,0,0,0,0,0,0,'','','','','',1,'no',0,'admin'),
 (5,'Jan','Nowak',1905,1975,'m',1,1,2,0,0,6,12,0,'1929','1946','','Kraków, ul. Długa','Mówiono o nim &quot;Janek spod lipy&quot;.',1,'no',0,'admin'),
 (6,'Helena','WiÅ›niewska',1908,1944,'k',1,3,4,0,0,0,0,0,'','','','','',1,'no',0,'admin'),

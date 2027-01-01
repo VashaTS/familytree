@@ -267,6 +267,34 @@ public class ImportAndApiTests(SampleSiteFixture site) : IClassFixture<SampleSit
     }
 
     [Fact]
+    public async Task Missing_wedding_dates_are_listed_and_can_be_filled()
+    {
+        var viewer = await site.MemberAsync("viewer3@example.com", "view");
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.GetAsync("/api/marriages/undated")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await viewer.PutAsJsonAsync("/api/marriages/3/4", new { note = "1901" })).StatusCode);
+
+        // Editing people is enough; no administrator rights needed.
+        var editor = await site.MemberAsync("editor3@example.com", "view", "personEdit");
+        async Task<JsonElement[]> Undated() =>
+            (await Json(await editor.GetAsync("/api/marriages/undated"))).EnumerateArray().ToArray();
+        static (int, int) Couple(JsonElement m) =>
+            (m.GetProperty("husband").GetProperty("id").GetInt32(), m.GetProperty("wife").GetProperty("id").GetInt32());
+
+        var before = await Undated();
+        var row = before.Single(m => Couple(m) == (3, 4));                       // "0000-00-00" in the dump
+        Assert.Equal(1906, row.GetProperty("firstChildYear").GetInt32());        // son Franciszek
+        Assert.DoesNotContain(before, m => Couple(m) == (5, 6));                 // already has "1929"
+
+        Assert.Equal(HttpStatusCode.BadRequest, (await editor.PutAsJsonAsync("/api/marriages/3/4", new { note = "  " })).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await editor.PutAsJsonAsync("/api/marriages/3/2", new { note = "1901" })).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await editor.PutAsJsonAsync("/api/marriages/3/4", new { note = " 1901-05-12 " })).StatusCode);
+
+        Assert.DoesNotContain(await Undated(), m => Couple(m) == (3, 4));
+        var husband = await Json(await editor.GetAsync("/api/people/3"));
+        Assert.Equal("1901-05-12", husband.GetProperty("spouses")[0].GetProperty("note").GetString());
+    }
+
+    [Fact]
     public async Task Old_links_redirect()
     {
         var client = site.Factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
