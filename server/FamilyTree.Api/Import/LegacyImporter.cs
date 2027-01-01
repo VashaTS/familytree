@@ -147,7 +147,8 @@ public sealed class LegacyImporter(FamilyDbContext db, PhotoStorage storage, Tex
                     HusbandId = id,
                     WifeId = wifeId,
                     Order = n,
-                    Note = Text(r, $"z{n}s") is { } note && note != "0" ? note : null,
+                    // "0" and MySQL's zero date "0000-00-00" mean the date is unknown.
+                    Note = Text(r, $"z{n}s") is { } note && note is not ("0" or "0000-00-00") ? note : null,
                 });
             }
         }

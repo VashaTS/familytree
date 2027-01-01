@@ -19,6 +19,7 @@ export function AdminLayout() {
         <h1>{t('admin.title')}</h1>
         <nav className="tabs" aria-label={t('admin.title')}>
           {can('manageSite') && <NavLink to="/admin/quality">{t('admin.quality')}</NavLink>}
+          {can('personEdit') && <NavLink to="/admin/weddings">{t('admin.weddings')}</NavLink>}
           {can('manageUsers') && <NavLink to="/admin/users">{t('admin.users')}</NavLink>}
           {can('manageSite') && <NavLink to="/admin/messages">{t('admin.messages')}</NavLink>}
           {can('manageSite') && <NavLink to="/admin/audit">{t('admin.audit')}</NavLink>}

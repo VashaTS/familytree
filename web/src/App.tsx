@@ -15,11 +15,12 @@ import { RelationshipPage } from './pages/RelationshipPage'
 import { SearchPage } from './pages/SearchPage'
 import { StatsPage } from './pages/StatsPage'
 import { AncestorsPage, DescendantsPage } from './pages/TreePages'
+import { WeddingDatesPage } from './pages/WeddingDatesPage'
 import { YearPage } from './pages/YearPage'
 
 function AdminHome() {
   const { can } = useAuth()
-  return <Navigate to={can('manageSite') ? '/admin/quality' : '/admin/users'} replace />
+  return <Navigate to={can('manageSite') ? '/admin/quality' : can('manageUsers') ? '/admin/users' : '/admin/weddings'} replace />
 }
 
 /** Pages that need a signed-in user. */
@@ -51,6 +52,7 @@ export default function App() {
               <Route path="admin" element={<AdminLayout />}>
                 <Route index element={<AdminHome />} />
                 <Route path="quality" element={<QualityPage />} />
+                <Route path="weddings" element={<WeddingDatesPage />} />
                 <Route path="users" element={<UsersPage />} />
                 <Route path="messages" element={<MessagesPage />} />
                 <Route path="audit" element={<AuditPage />} />
